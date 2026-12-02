@@ -5,8 +5,6 @@ let input =
   |> String.split_on_char '\n'
   |> List.filter_map int_of_string_opt
 
-(* let () = List.iter (Printf.printf "%d\n") input *)
-
 let solve input cmp =
   let occs = Hashtbl.create (List.length input) in
   let increment key =
