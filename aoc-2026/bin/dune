@@ -1,8 +1,10 @@
 (executables
  (public_names
  day1
- day2)
+ day2
+ day3)
  (names
  day1
- day2)
+ day2
+ day3)
  (libraries aoc_2026))
