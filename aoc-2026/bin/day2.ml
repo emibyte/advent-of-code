@@ -1,5 +1,5 @@
 let program =
-  In_channel.with_open_text "../inputs/day2.txt" In_channel.input_all
+  In_channel.with_open_text "inputs/day2.txt" In_channel.input_all
   |> String.trim
 
 let waypoints = [| 'r'; 'o'; 'y'; 'g'; 'b'; 'v' |]

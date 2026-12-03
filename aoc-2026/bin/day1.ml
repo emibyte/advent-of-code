@@ -1,7 +1,7 @@
 open Aoc_2026.Pervasives
 
 let input =
-  In_channel.with_open_text "../inputs/day1.txt" In_channel.input_all
+  In_channel.with_open_text "inputs/day1.txt" In_channel.input_all
   |> String.split_on_char '\n'
   |> List.filter_map int_of_string_opt
 
