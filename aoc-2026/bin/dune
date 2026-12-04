@@ -2,9 +2,11 @@
  (public_names
  day1
  day2
- day3)
+ day3
+ day4)
  (names
  day1
  day2
- day3)
+ day3
+ day4)
  (libraries aoc_2026))
