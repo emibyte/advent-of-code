@@ -45,3 +45,8 @@ let solve barcodes =
     0 barcodes
 
 let () = Printf.printf "Part 1: %d\n" (solve barcodes)
+let long_barcode = List.concat barcodes
+
+let () =
+  Printf.printf "Part 2: %d\n"
+    (Option.fold ~some:Fun.id ~none:0 (min_length long_barcode 1))
