@@ -63,18 +63,47 @@ let apply state = function
 
 module IntSet = Set.Make (Int)
 
-let step buttons set =
+let step buttons set f =
   IntSet.fold
     (fun num acc ->
-      let seq = List.map (fun b -> apply num b) buttons |> List.to_seq in
+      let seq = List.map (fun b -> f num b) buttons |> List.to_seq in
       IntSet.add_seq seq acc)
     set set
 
 let solve buttons =
   let nums = IntSet.add 0 IntSet.empty in
-  let one_press = step buttons nums in
-  let two_presses = step buttons one_press in
-  let three_presses = step buttons two_presses in
+  let one_press = step buttons nums apply in
+  let two_presses = step buttons one_press apply in
+  let three_presses = step buttons two_presses apply in
   IntSet.fold (fun i acc -> acc + i) three_presses 0
 
 let () = Printf.printf "Part 1: %d\n" (solve (parse_buttons input))
+
+let apply_digit_aware state op =
+  let check_digits cur =
+    if string_of_int cur |> String.length > 4 then state else cur
+  in
+  match op with
+  | Mul x -> check_digits (state * x)
+  | Div x -> check_digits (state / x)
+  | Num x -> check_digits ((state * 10) + x)
+  | Replace (src, dst) ->
+      Int.to_string state
+      |> String.map (fun c -> if c = src then dst else c)
+      |> int_of_string |> check_digits
+  | Oct -> to_octal state |> check_digits
+  | Bksp ->
+      let stringified = Int.to_string state in
+      let n = String.length stringified in
+      if n = 1 then 0
+      else String.sub stringified 0 (n - 1) |> int_of_string |> check_digits
+
+let rec explore set buttons =
+  let step_result = step buttons set apply_digit_aware in
+  if IntSet.equal set step_result then set else explore step_result buttons
+
+let solve_part_two buttons =
+  let final = explore (IntSet.singleton 0) buttons in
+  IntSet.fold ( + ) final 0
+
+let () = Printf.printf "Part two %d\n" (solve_part_two (parse_buttons input))
